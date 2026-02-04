@@ -1,0 +1,105 @@
+/* Kanban Board Layout */
+.board-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.board-header {
+    margin-bottom: 20px;
+}
+
+.lists-container {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    align-items: flex-start;
+    height: 100%;
+    gap: 20px;
+}
+
+/* List Column */
+.list-column {
+    background-color: #ebecf0;
+    border-radius: 3px;
+    width: 272px;
+    min-width: 272px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+}
+
+.list-header {
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding: 5px;
+}
+
+/* Cards */
+.cards-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 50px;
+    /* Ensure drop area even if empty */
+    transition: background-color 0.2s ease;
+}
+
+.cards-container.dragging-over {
+    background-color: #e2e4e9;
+    /* Visual feedback for drop target */
+}
+
+.task-card {
+    background-color: white;
+    border-radius: 3px;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, .25);
+    margin-bottom: 8px;
+    padding: 10px;
+    cursor: grab;
+    user-select: none;
+}
+
+.task-card:hover {
+    background-color: #f4f5f7;
+}
+
+.task-card.dragging {
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    /* Lifted effect */
+    background-color: #fff;
+    transform: rotate(2deg);
+    /* Slight tilt */
+}
+
+/* Forms */
+.add-card-form {
+    margin-top: 10px;
+}
+
+.add-list-form {
+    background-color: #ffffff3d;
+    /* Semi-transparent */
+    border-radius: 3px;
+    width: 272px;
+    min-width: 272px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+input[type="text"] {
+    padding: 8px;
+    margin-bottom: 5px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dfe1e6;
+    border-radius: 3px;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
